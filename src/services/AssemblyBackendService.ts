@@ -1,8 +1,15 @@
 import { BehaviorSubject } from 'rxjs';
 import { Workspace, FileNode, ChatMessage, AgentLog } from '../types';
+import { normalizeTarget } from '../lib/targets';
 
-const ASSEMBLY_URL = 'http://localhost:3107';
-const NEBULA_URL = (import.meta as any).env?.VITE_NEBULA_SRV_TARGET || 'http://localhost:3101';
+const ASSEMBLY_URL = normalizeTarget(
+  (import.meta as any).env?.VITE_ASSEMBLY_SRV_TARGET,
+  'http://localhost:3107',
+);
+const NEBULA_URL = normalizeTarget(
+  (import.meta as any).env?.VITE_NEBULA_SRV_TARGET,
+  'http://localhost:3101',
+);
 const FORUM_SLUG = 'duality-sessions';
 const POLL_INTERVAL_MS = 3000;
 const ENGINEER_ID = 'af069ff6-760c-44cb-a0d4-11517164169b';
@@ -156,8 +163,10 @@ export class AssemblyBackendService {
    */
   private fileMode: 'live' | 'mock' =
     (import.meta as any).env?.VITE_DUALITY_FILE_MODE === 'mock' ? 'mock' : 'live';
-  private fileSrvBase: string =
-    (import.meta as any).env?.VITE_FILE_SRV_URL || 'http://localhost:4042';
+  private fileSrvBase: string = normalizeTarget(
+    (import.meta as any).env?.VITE_FILE_SRV_URL,
+    'http://localhost:4042',
+  );
   private fileTreeErrorSubject = new BehaviorSubject<string | null>(null);
   public fileTreeError$ = this.fileTreeErrorSubject.asObservable();
 
