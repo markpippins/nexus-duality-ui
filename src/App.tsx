@@ -6,8 +6,16 @@ import { FileTreeSidebar } from './components/FileTreeSidebar';
 import { TopBar } from './components/TopBar';
 import { TackleRole } from './components/PanelControls';
 import { ExecutionBackend } from './services/AssemblyBackendService';
-const EVENT_BUS_URL = 'http://localhost:3200';
-const TACKLE_SRV = 'http://localhost:3410';
+import { normalizeTarget } from './lib/targets';
+
+const EVENT_BUS_URL = normalizeTarget(
+  (import.meta as any).env?.VITE_EVENT_BUS_URL,
+  'http://localhost:3200',
+);
+const TACKLE_SRV = normalizeTarget(
+  (import.meta as any).env?.VITE_TACKLE_SRV_TARGET,
+  'http://localhost:3410',
+);
 const ROLES_URL = `${TACKLE_SRV}/roles`;
 
 /**
